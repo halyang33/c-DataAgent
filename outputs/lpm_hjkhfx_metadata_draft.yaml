@@ -1,0 +1,339 @@
+table_name: lpm_hjkhfx
+display_name: 升档客户分析表
+source_file: /Users/hal/Documents/x-word/省公司驻点-升档/自动化脚本/lpm_hjkhfx_202604.txt
+source_format:
+  type: delimited_text
+  encoding: UTF-16LE
+  delimiter: "|"
+row_count: 1103907
+column_count: 50
+grain: 按统计月份、地市、渠道、话费方案、套餐区间、卡槽状态、升降档标志等维度聚合的一行
+primary_metric:
+  name: 规模
+  meaning: 当月累计客户数
+  default_aggregation: SUM
+  note: 统计客户规模、客户数、用户数时必须使用 SUM(规模)，不要使用 COUNT(*)。
+query_guidance:
+  - 用户提到客户数、用户数、规模、人数时，默认映射为 SUM(规模)。
+  - 用户提到降档客户数时，筛选对应月份是否办理降档字段 = 1，再 SUM(规模)。
+  - DOU、套包六项等均值类指标的跨维度汇总口径待业务确认，默认不要直接 AVG。
+columns:
+  - name: 统计月份
+    type: integer
+    role: time_dimension
+    meaning: 待补充
+    examples: ["202510"]
+  - name: 地市
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["CZ", "DG"]
+  - name: 主套餐办理渠道类型
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["实体渠道", "热线呼入", "其他渠道", "电子渠道", "热线呼出"]
+  - name: 话费方案类型
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["免差", "无", "有差"]
+  - name: 是否融宽带
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: 是否融终端
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: 是否融流量
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["1", "0"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: 是否办理话费方案类型
+    type: string
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["其他", "免差3个月", "免差6个月", "有差6个月", "免差12个月"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: 升档前套餐区间
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["[58,119)", "(0,19]", "[38,58)", "[119,+)", "(19,38)"]
+  - name: 升档后套餐区间
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["[59,119)", "[39,59)", "[119,+)", "(19,39)", "(0,19]"]
+  - name: T月是否生效升档后套餐
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: 是否同证单号客户
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["1", "0"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: T-1月卡槽情况
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["非异网主副卡", "异网主卡", "异网副卡", "不在网"]
+  - name: T月卡槽情况
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["非异网主副卡", "异网主卡", "异网副卡", "不在网"]
+  - name: T+1月卡槽情况
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["非异网主副卡", "异网主卡", "异网副卡", "不在网"]
+  - name: T+2月卡槽情况
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["非异网主副卡", "异网副卡", "异网主卡", "不在网"]
+  - name: T+3月卡槽情况
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["非异网主副卡", "异网副卡", "异网主卡", "不在网"]
+  - name: T+4月卡槽情况
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["非异网主副卡", "异网副卡", "异网主卡", "不在网"]
+  - name: T+5月卡槽情况
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["非异网主副卡", "异网主卡", "异网副卡", "不在网"]
+  - name: T+6月卡槽情况
+    type: string
+    role: dimension
+    meaning: 待补充
+    examples: ["非异网主副卡", "异网副卡", "异网主卡", "不在网"]
+  - name: T-3~T-1月月均套包六项
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["59", "39", "8", "79", "99"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T月套包六项
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["59", "39", "8", "79", "99"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+1月套包六项
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["39", "59", "79", "9", "19"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+2月套包六项
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["39", "59", "79", "9", "19"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+3月套包六项
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["39", "59", "79", "0", "8"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+4月套包六项
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["59", "39", "79", "0", "8"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+5月套包六项
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["59", "39", "0", "8", "79"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+6月套包六项
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["59", "0", "8", "39", "79"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+7月套包六项
+    type: integer
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: 是否持平
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: 是否提升
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: 是否下降
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: T-3~T-1月月均DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0", "0.01", "0.02", "0.07", "0.05"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T月DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0", "0.01", "0.02", "0.04", "0.03"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+1月DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0", "0.01", "0.02", "0.03", "0.04"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+2月DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0", "0.01", "0.02", "0.03", "0.05"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+3月DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0", "0.01", "0.02", "0.03", "0.06"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+4月DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0", "0.01", "0.02", "0.04", "0.03"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+5月DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0", "0.01", "0.02", "0.03", "0.08"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+6月DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0", "0.01", "0.02", "0.03", "0.05"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+7月DOU
+    type: number
+    role: metric
+    meaning: 待补充
+    aggregation: weighted_average_by_规模_pending_confirmation
+    examples: ["0.0"]
+    note: 疑似人均/均值指标；跨维度汇总时可能需要按规模加权平均，需业务确认。
+  - name: T+1月是否办理降档
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: T+2月是否办理降档
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: T+3月是否办理降档
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: T+4月是否办理降档
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: T+5月是否办理降档
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: T+6月是否办理降档
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0", "1"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: T+7月是否办理降档
+    type: integer
+    role: flag
+    meaning: 待补充
+    aggregation: filter_then_SUM_scale
+    examples: ["0"]
+    note: 0/1 标志位；统计满足条件的客户数时通常筛选该字段 = 1 后 SUM(规模)。
+  - name: 规模
+    type: integer
+    role: metric
+    meaning: 当月累计客户数
+    aggregation: SUM
+    examples: ["1", "2", "3", "4", "5"]
+    note: "统计客户规模、客户数、用户数时默认使用 SUM(规模)，不要使用 COUNT(*)。"
+  - name: ""
+    type: string
+    role: dimension
+    meaning: 待补充

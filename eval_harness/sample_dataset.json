@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sq-001",
+    "query": "同证单号客户有多少",
+    "expected_type": "simple_query",
+    "gold_sql": "SELECT SUM(规模) AS 同证单号客户数 FROM lpm_hjkhfx_202604 WHERE \"是否同证单号客户\" = 1",
+    "difficulty": "easy",
+    "tags": ["标志字段", "客户数"]
+  },
+  {
+    "id": "sq-002",
+    "query": "按月份看客户数",
+    "expected_type": "simple_query",
+    "gold_sql": "SELECT 统计月份, SUM(规模) AS 客户数 FROM lpm_hjkhfx_202604 GROUP BY 统计月份 ORDER BY 统计月份",
+    "difficulty": "easy",
+    "tags": ["时间维度", "客户数"]
+  },
+  {
+    "id": "an-001",
+    "query": "按地市和渠道分析客户结构",
+    "expected_type": "analysis",
+    "expected_sub_query_count": [2, 5],
+    "difficulty": "medium",
+    "tags": ["结构分析", "地市", "渠道"]
+  },
+  {
+    "id": "at-001",
+    "query": "202604客户数为什么下降",
+    "expected_type": "attribution",
+    "expected_sub_query_count": [2, 5],
+    "difficulty": "hard",
+    "tags": ["归因分析", "客户数"]
+  }
+]
+
